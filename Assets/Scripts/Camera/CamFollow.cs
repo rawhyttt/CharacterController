@@ -2,15 +2,12 @@ using UnityEngine;
 
 public class CamFollow : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
 
-    // Update is called once per frame
-    void Update()
+    [SerializeField]private Transform playerPos;
+
+
+    private void LateUpdate()
     {
-        
+        transform.position = Vector3.Lerp(playerPos.position, transform.position, 0.7f);
     }
 }
