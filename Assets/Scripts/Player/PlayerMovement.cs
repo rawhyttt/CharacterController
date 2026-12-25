@@ -7,8 +7,10 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float moveSpeed = 20f;
     [SerializeField] private float drag = 20f;
     [SerializeField] private Transform orientation;
+    [SerializeField] private Transform visuals;
     private Vector3 moveDir;
     private Vector2 moveInput;
+    private float directionToLook;
     private Rigidbody rb;
 
     private void Awake()
@@ -60,6 +62,12 @@ public class PlayerMovement : MonoBehaviour
 
     private void LookInDirFaceing()
     {
-        
+        if (moveInput.sqrMagnitude > 0.1f)
+        {
+            float targetAngle = Mathf.Atan2(moveInput.x, moveInput.y) * Mathf.Rad2Deg;
+            directionToLook = Mathf.LerpAngle(directionToLook, targetAngle, 0.1f);
+
+            visuals.localRotation = Quaternion.Euler(0f, directionToLook, 0f);
+        }
     }
 }
