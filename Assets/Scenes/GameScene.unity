@@ -337,7 +337,7 @@ Transform:
   m_GameObject: {fileID: 703985418}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.13, y: 2.25, z: 0}
+  m_LocalPosition: {x: 0, y: 2.25, z: 0.18}
   m_LocalScale: {x: 0.74, y: 0.185, z: 0.74}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -897,10 +897,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2600763d6262af4683d9321f78ac173, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  moveSpeed: 20
+  drag: 1.3
   orientation: {fileID: 497405307}
-  gravityMultiplier: 6.5
-  speed: 30
-  counterMovement: 0.175
 --- !u!54 &2078946536
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -909,7 +908,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2078946534}
   serializedVersion: 5
-  m_Mass: 1.8
+  m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -927,7 +926,7 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 1
   m_Constraints: 112
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
 --- !u!4 &2078946537
 Transform:
   m_ObjectHideFlags: 0
